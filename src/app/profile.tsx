@@ -27,9 +27,7 @@ export default function ProfileScreen() {
   const handleLogout = async () => {
     try {
       setLoading(true);
-
       await signOut(auth);
-
       router.replace('/');
     } catch (error) {
       console.error('Logout error:', error);
@@ -40,6 +38,15 @@ export default function ProfileScreen() {
 
   return (
     <View style={styles.container}>
+
+      {/* Back Button */}
+      <TouchableOpacity
+        style={styles.backButton}
+        onPress={() => router.back()}
+      >
+        <Text style={styles.backButtonText}>← Back</Text>
+      </TouchableOpacity>
+
       <Text style={styles.heading}>My Profile</Text>
 
       <Card style={styles.card}>
@@ -92,6 +99,21 @@ const styles = StyleSheet.create({
     backgroundColor: '#121212',
     padding: 25,
     justifyContent: 'center',
+  },
+  backButton: {
+    position: 'absolute',
+    top: 55,
+    left: 25,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    backgroundColor: '#2A2A2A',
+    borderRadius: 8,
+    zIndex: 10,
+  },
+  backButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
   heading: {
     fontSize: 28,
